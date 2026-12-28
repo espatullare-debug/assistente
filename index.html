@@ -805,7 +805,7 @@ function ligaPassos(m,def){// def[id]={get,set,min,max,step}
     el.oninput=()=>{if(num(el.value)>=d.min&&num(el.value)<=d.max)pôr(num(el.value))};el.onchange=()=>pôr(num(el.value),1);
     el.previousElementSibling.onclick=()=>pôr(d.get()-(d.step||1),1);el.nextElementSibling.onclick=()=>pôr(d.get()+(d.step||1),1)})}
 
-T.inicio={f:()=>fala(FERIAS?'Olá! Seja bem-vinda à Espatullare 💜':'Olá! Seja bem-vinda à Espatullare 💜',`Eu sou sua assistente virtual de orçamento. ${FERIAS?`Enquanto a Espatullare está de férias, até <b>${VOLTATX}</b>, eu`:'Eu'} vou te ajudar a montar o seu pedido, passo a passo.`)+
+T.inicio={f:()=>fala('Olá! Seja <span style="white-space:nowrap">bem-vindo(a)</span> à Espatullare',`Eu sou sua assistente virtual de orçamento. ${FERIAS?`Enquanto a Espatullare está de férias, até <b>${VOLTATX}</b>, eu`:'Eu'} vou te ajudar a montar o seu pedido, passo a passo.`)+
   `<div class="box foto">${pic('capa')}</div><button class="bt" data-v="1">Começar</button><p class="mini">É só tocar nas respostas. Se errar, toque em “Voltar”. Para eu ler em voz alta, toque em “Ouvir”.</p>`,b:m=>esc2(m,()=>ir('conhece'))};
 T.conhece={f:()=>fala('Você já conhece a folha de açúcar?')+ops([['s','Sim, já conheço'],['n','Não conheço','Eu te explico rapidinho','folha']]),b:m=>esc2(m,v=>ir(v==='s'?'interesse':'explica'))};
 T.explica={f:()=>fala('A folha de açúcar é uma folha de comer!','Nós imprimimos a imagem que você quiser, e você aplica em cima do bolo ou do doce.')+
@@ -944,7 +944,7 @@ T.resumo={f:()=>{cur=null;calcular();return fala('Aqui está o seu orçamento','
 function freteH(el){const gr=FRETE_GRATIS&&CALC.sub>=FRETE_GRATIS,op=frete&&frete.op||[];let h='';
   if(gr)h=`<div class="li"><span>Frete</span><b>Grátis</b></div>`;
   else if(frete&&frete.load)h='<div class="li"><span>Frete</span><b>calculando…</b></div>';
-  else if(op.length)h=`<h2 style="margin-top:16px">Frete para ${esc(cli.cep)}</h2>${op.map((o,k)=>`<label class="ck"><input type="radio" name="fr" value="${k}" ${k===freteSel?'checked':''}><span style="flex:1">${esc(o.nome)}<br><span class="mini">${o.dias?`cerca de ${plur(o.dias,'dia útil','dias úteis')} depois de postado`:'prazo a confirmar'}</span></span><b>${brl(o.preco)}</b></label>`).join('')}<p class="mini">Valor estimado.</p>`;
+  else if(op.length)h=`<h2 style="margin-top:16px">Frete para ${esc(cli.cep)}</h2>${op.map((o,k)=>`<label class="ck"><input type="radio" name="fr" value="${k}" ${k===freteSel?'checked':''}><span style="flex:1">${esc(o.nome)}<br><span class="mini">${o.dias?`cerca de ${plur(o.dias,'dia útil','dias úteis')} depois de postado`:'prazo a confirmar'}</span></span><b>${brl(o.preco)}</b></label>`).join('')}<p class="al"><b>Atenção:</b> este frete é uma estimativa e pode sofrer alterações.</p>`;
   else h='<div class="li"><span>Frete<small>a equipe calcula e te informa</small></span><b>a confirmar</b></div>';
   el.innerHTML=h+`<div class="to"><span>${freteV()==null?'Total sem frete':'Total'}</span><b>${brl(total())}</b></div>${CALC.conf?'<p class="mini">Mais os itens a confirmar.</p>':''}`;
   el.querySelectorAll('[name=fr]').forEach(r=>r.onchange=()=>{freteSel=+r.value;freteH(el);el.querySelector('[name=fr]:checked').focus()})}
@@ -1034,7 +1034,7 @@ T.fim={f:()=>{const pode=!CALC.conf&&!CALC.arte,fr=freteV();return fala(`Orçame
 /* ---------- começo ---------- */
 $('#volta').onclick=()=>history.back();
 $('#ouvir').hidden=!('speechSynthesis' in window);
-$('#ouvir').onclick=()=>{const s=speechSynthesis;if(s.speaking){s.cancel();return}const t=[...$('#app').querySelectorAll('.bub h1,.bub p,.op>span:last-child,.box h2,.al:not([hidden])')].map(e=>e.innerText.trim()).filter(Boolean).join('. ');const u=new SpeechSynthesisUtterance(t.replace(/💜/g,''));u.lang='pt-BR';u.rate=.9;s.speak(u)};
+$('#ouvir').onclick=()=>{const s=speechSynthesis;if(s.speaking){s.cancel();return}const t=[...$('#app').querySelectorAll('.bub h1,.bub p,.op>span:last-child,.box h2,.al:not([hidden])')].map(e=>e.innerText.trim()).filter(Boolean).join('. ');const u=new SpeechSynthesisUtterance(t.replace(/💜/g,'').replace(/bem-vindo\(a\)/gi,'bem-vindo ou bem-vinda'));u.lang='pt-BR';u.rate=.9;s.speak(u)};
 if(!SCRIPT_URL)$('#teste').hidden=false;
 addEventListener('beforeunload',e=>{if(itens.some(i=>i.arts.length)&&!(pedido&&pedido.ok)){e.preventDefault();e.returnValue=''}});
 MOCK.pronto().then(()=>{if(tela==='medidas'||tela==='montar')mostra(tela)});
